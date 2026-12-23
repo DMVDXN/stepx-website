@@ -7,9 +7,9 @@ import "./globals.css";
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "StepX — Sneaker Price Tracker", template: "%s · StepX" },
+  title: { default: "StepX — Sneakers", template: "%s · StepX" },
   description:
-    "Compare sneaker prices across StockX, GOAT, eBay and more. Track price history and get alerts when prices drop.",
+    "Shop sneakers from Jordan, Nike, New Balance and more, and compare prices with StockX, GOAT and eBay.",
 };
 
 // Runs before first paint: saved choice first, otherwise the system setting.
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-border py-8 text-center text-sm text-muted">
-          StepX · Sneaker price tracker · Prices shown are for reference until live sources are connected.
+          © StepX · Sneakers from the brands you love
         </footer>
         <ThemeButtons />
       </body>

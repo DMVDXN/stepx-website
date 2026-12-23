@@ -30,14 +30,22 @@ export function Header() {
         </Form>
 
         <nav className="flex items-center gap-1 text-sm font-bold sm:gap-3">
-          <Link href="/watchlist" className="flex items-center gap-1.5 rounded-full p-2 hover:text-brand" aria-label="Watchlist">
+          <Link href="/favorites" className="flex items-center gap-1.5 rounded-full p-2 hover:text-brand" aria-label="Favorites">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z" />
             </svg>
-            <span className="hidden sm:inline">Watchlist</span>
+            <span className="hidden sm:inline">Favorites</span>
           </Link>
 
-          <Link href="/alerts" className="rounded-full p-2 hover:text-brand" aria-label="Alerts">
+          <Link href="/cart" className="rounded-full p-2 hover:text-brand" aria-label="Cart">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L22 7H6" />
+            </svg>
+          </Link>
+
+          <Link href="/notifications" className="rounded-full p-2 hover:text-brand" aria-label="Notifications">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" />
             </svg>

@@ -19,7 +19,7 @@ async function main() {
         slug: s.slug,
         name: s.name,
         brand: s.brand,
-        referencePriceCents: s.referencePriceCents,
+        priceCents: s.priceCents,
         imageUrl: s.image,
         description: s.description,
       })),

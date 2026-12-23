@@ -16,7 +16,7 @@ export function ShoeCard({ shoe }: { shoe: Shoe }) {
       </div>
       <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted">{shoe.brand}</p>
       <h3 className="line-clamp-2 text-sm font-medium leading-snug">{shoe.name}</h3>
-      <p className="mt-1 text-lg font-bold">{formatPrice(shoe.referencePriceCents)}</p>
+      <p className="mt-1 text-lg font-bold">{formatPrice(shoe.priceCents)}</p>
     </Link>
   );
 }

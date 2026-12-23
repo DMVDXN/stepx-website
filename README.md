@@ -1,8 +1,8 @@
 # StepX
 
-StepX is a sneaker price tracker that compares prices across StockX, GOAT, eBay, and other sites, tracks price history, and alerts you when a pair drops.
+StepX is a sneaker store: browse shoes, pick a size, add to cart, check out with promo codes, favorite and review pairs. It's being rebuilt on a modern stack, with a new **price comparison** feature that shows what each shoe goes for on StockX, GOAT, eBay and other sites and notifies you when a favorite drops.
 
-> **Looking for the original school project?** The PHP/MySQL sneaker store is preserved on the [`original-school-project`](../../tree/original-school-project) branch and the `v1.0-school-project` tag. Its files are also in [`legacy/`](legacy/).
+> **Looking for the original school project?** The PHP/MySQL version is preserved on the [`original-school-project`](../../tree/original-school-project) branch and the `v1.0-school-project` tag. Its files are also in [`legacy/`](legacy/).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the system design, data model, and roadmap.
 

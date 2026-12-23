@@ -1,6 +1,8 @@
 # StepX — System Architecture
 
-StepX is being rebuilt from a PHP/MySQL sneaker store (the original school project) into a **sneaker price tracker**: one place to see what a shoe costs across resale markets and retailers, track its price over time, and get alerted when it drops.
+StepX is a **sneaker store**, being rebuilt from the original PHP/MySQL school project on a modern stack. Every original feature stays: catalog, sizes, cart, checkout, promo codes, favorites, reviews, notifications and profiles.
+
+On top of the store, StepX adds **price tracking**: see what a shoe costs on StockX, GOAT, eBay and other sites next to the StepX price, follow its price history, and get notified when it drops.
 
 The original project is preserved on the `original-school-project` branch and the `v1.0-school-project` tag. Its files are also kept in `legacy/` on the `overhaul` branch as a reference while porting.
 
@@ -8,9 +10,11 @@ The original project is preserved on the `original-school-project` branch and th
 
 ## Goals
 
-- **Compare** current prices for a shoe across sources (StockX, eBay, GOAT, retailers, etc.).
-- **Track** price history and show it as charts.
-- **Alert** users when a shoe on their watchlist hits a target price or restocks.
+- **Sell sneakers:** browse, pick a size, add to cart, apply promo codes and check out (all original features).
+- **Engage users:** favorites, reviews, notifications and an editable profile (all original features).
+- **Compare prices** *(addition)*: show current prices from other sites next to the StepX price.
+- **Track** *(addition)*: price history charts.
+- **Alert** *(addition)*: notify users when a favorited shoe drops below a target price or restocks.
 - **Scale** to many users and many shoes without the cost of price checks growing per user.
 - **Always on:** no part of the system shuts off from inactivity.
 
@@ -24,6 +28,7 @@ The original project is preserved on the `original-school-project` branch and th
 | Database access | **Drizzle ORM** | Tables defined in TypeScript and versioned in git with migrations |
 | Auth | **Better Auth** | Free, open source, users stored in our own database, no per-user fees |
 | Price worker | Separate always-on Node service (Railway / Fly.io) | Long-running price checks don't fit Vercel's short request functions |
+| Payments | **Stripe** (test mode first) | Real checkout flow without handling card numbers ourselves |
 | Images / uploads | Vercel Blob or Cloudflare R2 | When profile pictures and user uploads are added |
 | Push alerts | Firebase Cloud Messaging (later) | Free web and mobile push notifications |
 | Monitoring | UptimeRobot / Better Stack | Alerts if the site or worker goes down |
@@ -37,28 +42,32 @@ The original project is preserved on the `original-school-project` branch and th
 ```
                 ┌──────────────────────────────┐
   Users ───────▶│  Next.js on Vercel           │
-  (browser,     │  • pages (catalog, shoe,     │
-   phone)       │    watchlist, alerts)        │
-                │  • API routes / server       │
-                │    actions                   │
-                │  • Better Auth (login)       │
+  (browser,     │  Store: catalog, shoe pages, │──▶ Stripe (checkout)
+   phone)       │  cart, checkout, favorites,  │
+                │  reviews, notifications      │
+                │  Addition: price comparison  │
+                │  and history charts          │
+                │  Better Auth (login)         │
                 └──────────────┬───────────────┘
                                │ SQL (Drizzle)
                                ▼
                 ┌──────────────────────────────┐
                 │  Neon Postgres               │
-                │  users · shoes · sources ·   │
-                │  listings · price_points ·   │
-                │  watchlist · alerts          │
+                │  store: users, shoes, cart,  │
+                │  orders, promos, favorites,  │
+                │  reviews, notifications      │
+                │  tracking: sources,          │
+                │  listings, price_points      │
                 └──────────────▲───────────────┘
-                               │ writes prices, reads watchlists
+                               │ writes prices, reads favorites
                 ┌──────────────┴───────────────┐
                 │  Price worker (always on)    │
-                │  • scheduler / job queue     │
-                │  • one adapter per source    │──▶ eBay Browse API
-                │  • dedupe: each shoe fetched │──▶ StockX API / aggregator
-                │    once, not once per user   │──▶ X (Twitter) API
-                │  • fires alerts on drops     │──▶ retailer feeds
+                │  scheduler / job queue       │──▶ eBay Browse API
+                │  one adapter per source      │──▶ StockX API / aggregator
+                │  each shoe fetched once,     │──▶ X (Twitter) API
+                │  not once per user           │──▶ retailer feeds
+                │  creates price-drop          │
+                │  notifications               │
                 └──────────────┬───────────────┘
                                ▼
                      Email / push notifications
@@ -66,28 +75,41 @@ The original project is preserved on the `original-school-project` branch and th
 
 ## Data model (first draft)
 
+**Store** (from the original site):
+
 | Table | Purpose | Key columns |
 |---|---|---|
-| `user`, `session`, `account` | Managed by Better Auth | id, name, email |
-| `shoes` | One row per sneaker model and colorway | id, slug, name, brand, sku (style code), retail_price, image_url, description |
-| `sources` | Where prices come from | id, slug (`stockx`, `ebay`, …), name, kind (`resale` / `retail` / `social`) |
+| `user`, `session`, `account` | Managed by Better Auth (replaces old `users`) | id, name, email |
+| `shoes` | One row per sneaker model and colorway (old `products`) | id, slug, name, brand, sku, price_cents, image_url, description |
+| `cart_items` | A user's cart | user_id, shoe_id, size, quantity |
+| `orders`, `order_items` | Completed checkouts | user_id, total_cents, promo_code, status; order_id, shoe_id, size, quantity, price_cents |
+| `promo_codes` | Discounts at checkout | code, discount_type (`amount` / `percent`), discount_value, active, expires_at |
+| `favorites` | Saved shoes, plus an optional target price for alerts | user_id, shoe_id, size, target_price_cents |
+| `reviews` | Star ratings and comments | user_id, shoe_id, rating, comment |
+| `notifications` | Review activity, order updates and price-drop alerts | user_id, shoe_id, kind, message, read_at |
+
+**Price tracking** (addition):
+
+| Table | Purpose | Key columns |
+|---|---|---|
+| `sources` | Where outside prices come from | id, slug (`stockx`, `ebay`, …), name, kind (`resale` / `retail` / `social`) |
 | `listings` | A shoe on a specific source | id, shoe_id, source_id, url, external_id |
 | `price_points` | Price history, **written only when a price changes** | listing_id, size, price_cents, currency, observed_at |
-| `watchlist` | What each user follows (replaces old *favorites*) | user_id, shoe_id, size, target_price_cents |
-| `alerts` | Notifications sent to users (replaces old *notifications*) | user_id, shoe_id, kind, message, read_at |
-| `reviews` | Carried over from the original site | user_id, shoe_id, rating, comment |
 
 Prices are stored in **cents as integers** to avoid floating-point rounding errors.
 
-### What happened to the old features
+### Original features in the new stack
 | Original (PHP) | New |
 |---|---|
-| Product catalog | Shoe catalog with lowest price across sources |
-| Favorites | Watchlist with optional target price |
-| Notifications page | Price-drop and restock alerts |
+| Product catalog and detail pages | Kept, plus a "Compare prices" section and price history chart |
+| Sizes, cart, quantity controls | Kept |
+| Checkout and promo codes | Kept; real payments through Stripe test mode |
+| Favorites | Kept; can also set a target price to get price-drop notifications |
 | Reviews | Kept |
-| Cart, checkout, promo codes | Removed. StepX links out to where you buy |
-| Light/dark mode | Kept, without a flash on page load |
+| Notifications page | Kept; now also gets price-drop and restock notifications |
+| Login, signup, profile | Kept, rebuilt with Better Auth |
+| Light/dark mode (bottom-left buttons) | Kept, without a flash on page load |
+| Search (was non-functional) | Now works |
 
 ## Data sources
 
@@ -103,7 +125,7 @@ Prices are stored in **cents as integers** to avoid floating-point rounding erro
 
 ## Scaling principles
 
-1. **Fetch per shoe, not per user.** 500 users watching one shoe costs one price check.
+1. **Fetch per shoe, not per user.** 500 users favoriting one shoe costs one price check.
 2. **Store changes only.** A new `price_points` row only when the price moves; roll old history up into daily highs and lows.
 3. **Keep the web app thin.** Vercel serves pages; heavy and scheduled work runs in the worker.
 4. **Cache public pages.** Catalog and shoe pages are cached (Next.js Cache Components) and refreshed when the worker records new prices.
@@ -127,10 +149,16 @@ Secrets (database URL, API keys) live in Vercel's Environment Variables and a lo
 
 ## Roadmap
 
-1. **Foundation:** Next.js app, StepX branding, dark mode, catalog and shoe pages, deployed to Vercel. ← *current*
+**Store (original features first)**
+1. **Foundation:** Next.js app, StepX branding, banners, dark mode, catalog, shoe pages and search, deployed to Vercel. ← *current*
 2. **Database:** Neon + Drizzle, move the catalog into Postgres.
 3. **Accounts:** Better Auth sign up and login, profile page.
-4. **Watchlist:** follow shoes, set target prices.
-5. **First price source:** eBay adapter and worker, price history charts.
-6. **Alerts:** email first, then push.
-7. **More sources:** StockX / aggregator, X restock accounts, retailers.
+4. **Cart:** sizes, add to cart, quantity controls.
+5. **Checkout:** promo codes, Stripe test-mode payments, order success page.
+6. **Favorites, reviews, notifications.**
+
+**Price tracking (addition)**
+
+7. **First price source:** eBay adapter and worker, "Compare prices" section, price history charts.
+8. **Price-drop notifications** for favorites with a target price: on-site first, then email and push.
+9. **More sources:** StockX / aggregator, X restock accounts, retailers.
