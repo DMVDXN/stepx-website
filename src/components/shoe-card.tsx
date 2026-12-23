@@ -9,9 +9,10 @@ export function ShoeCard({ shoe }: { shoe: Shoe }) {
     <Link
       href={`/shoes/${shoe.slug}`}
       title={shoe.name}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition-shadow hover:shadow-lg"
+      className="group flex h-full flex-col"
     >
-      <div className="relative aspect-[4/3] bg-white">
+      {/* White tile behind the shoe only; the text sits on the page background */}
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white transition-shadow group-hover:shadow-lg">
         <Image
           src={shoe.image}
           alt={shoe.name}
@@ -20,7 +21,7 @@ export function ShoeCard({ shoe }: { shoe: Shoe }) {
           className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 flex-col p-3">
+      <div className="flex flex-1 flex-col pt-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">{shoe.brand}</p>
         <h3 className="mt-1 line-clamp-2 min-h-[2lh] text-sm font-medium leading-snug">{shoe.name}</h3>
         <p className="mt-auto pt-2 text-lg font-bold">{formatPrice(shoe.priceCents)}</p>
@@ -31,7 +32,7 @@ export function ShoeCard({ shoe }: { shoe: Shoe }) {
 
 export function ShoeGrid({ shoes }: { shoes: Shoe[] }) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
       {shoes.map((s) => (
         <ShoeCard key={s.slug} shoe={s} />
       ))}
