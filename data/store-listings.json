@@ -1,13 +1,48 @@
 [
   {
     "shoe": "air-jordan-1-retro-high-og-black-toe-reimagined",
+    "store": "Lapstone & Hammer",
+    "url": "https://lapstoneandhammer.com/products/dz5485_106"
+  },
+  {
+    "shoe": "air-jordan-1-retro-high-og-black-toe-reimagined",
     "store": "Nice Kicks",
     "url": "https://shopnicekicks.com/products/jordan-dz5485-106-air-jordan-1-retro-high-og-black-toe-mens-lifestyle-shoe-white-black-varsity-red-sail"
   },
   {
-    "shoe": "air-jordan-1-retro-high-og-black-toe-reimagined",
+    "shoe": "air-jordan-1-retro-high-og-shattered-backboard-2025",
     "store": "Lapstone & Hammer",
-    "url": "https://lapstoneandhammer.com/products/dz5485_106"
+    "url": "https://lapstoneandhammer.com/products/dz5485_008"
+  },
+  {
+    "shoe": "air-jordan-1-retro-high-og-shattered-backboard-2025",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-dz5485-008-air-jordan-1-retro-high-og-shattered-backboard-mens-lifestyle-shoe-black-black-sail-starfish"
+  },
+  {
+    "shoe": "air-jordan-11-retro-gamma-blue-2025",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-ct8012-047-air-jordan-11-retro-gamma-mens-lifestyle-shoe-black-gamma-blue-black-varsity-maize"
+  },
+  {
+    "shoe": "air-jordan-11-retro-gamma-blue-2025",
+    "store": "Shoe Palace",
+    "url": "https://shoepalace.com/products/jordan-ct8012-047-air-jordan-11-retro-gamma-mens-lifestyle-shoes-black-gamma-blue-black-varsity-maize"
+  },
+  {
+    "shoe": "air-jordan-3-retro-lucky-shorts",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-ct8532-101-air-jordan-3-retro-lucky-shorts-mens-lifestyle-shoe-summit-white-hydrogen-blue-legend-blue"
+  },
+  {
+    "shoe": "air-jordan-4-retro-white-thunder",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-fq8138-001-air-jordan-4-retro-white-thunder-mens-lifestyle-shoe-black-white-black"
+  },
+  {
+    "shoe": "air-jordan-5-retro-og-black-metallic-reimagined",
+    "store": "Bodega",
+    "url": "https://bdgastore.com/products/air-jordan-5-retro-og-1"
   },
   {
     "shoe": "air-jordan-5-retro-og-black-metallic-reimagined",
@@ -15,13 +50,93 @@
     "url": "https://shopnicekicks.com/products/jordan-hf3975-001-air-jordan-5-retro-reimagined-mens-lifestyle-shoe-black-white-metallic-silver-fire-red"
   },
   {
-    "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
+    "shoe": "air-jordan-5-retro-wolf-grey-2026",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-dd0587-002-air-jordan-5-retro-wolf-grey-mens-lifestyle-shoe-light-graphite-white-wolf-grey"
+  },
+  {
+    "shoe": "air-jordan-5-retro-wolf-grey-2026",
+    "store": "Shoe Palace",
+    "url": "https://shoepalace.com/products/jordan-dd0587-002-air-jordan-5-retro-wolf-grey-mens-lifestyle-shoes-light-graphite-white-wolf-grey"
+  },
+  {
+    "shoe": "air-jordan-6-retro-infrared-salesman",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-ct8529-001-air-jordan-6-retro-infrared-salesman-mens-lifestyle-shoe-black-light-crimson"
+  },
+  {
+    "shoe": "air-jordan-6-retro-infrared-salesman",
+    "store": "Shoe Palace",
+    "url": "https://shoepalace.com/products/jordan-ct8529-001-air-jordan-6-retro-infrared-salesman-mens-lifestyle-shoes-black-light-crimson"
+  },
+  {
+    "shoe": "air-jordan-8-retro-aqua-2025",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/jordan-305381-006-air-jordan-8-retro-aqua-mens-lifestyle-shoe-black-multi-color-bright-concord-multi-color"
+  },
+  {
+    "shoe": "asics-gel-1130-white-clay-canyon",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/asics-1201a256-113-gel-1130-mens-running-shoe-white-clay-canyon"
+  },
+  {
+    "shoe": "asics-gel-1130-white-clay-canyon",
+    "store": "Packer Shoes",
+    "url": "https://packershoes.com/products/gel-1139"
+  },
+  {
+    "shoe": "new-balance-1000-deep-ocean",
+    "store": "Courtside Sneakers",
+    "url": "https://courtsidesneakers.com/products/new-balance-1000-deep-ocean"
+  },
+  {
+    "shoe": "new-balance-1000-deep-ocean",
+    "store": "Lapstone & Hammer",
+    "url": "https://lapstoneandhammer.com/products/m1000s_deep-ocean"
+  },
+  {
+    "shoe": "new-balance-1000-deep-ocean",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/new-balance-m1000s-1000-mens-lifestyle-shoe-deep-ocean-dark-silver-metallic-mint-flash"
+  },
+  {
+    "shoe": "new-balance-990v4-made-in-usa-black-silver",
+    "store": "DTLR",
+    "url": "https://dtlr.com/products/new-balance-made-in-usa-990v4-mf-black-u990bl4"
+  },
+  {
+    "shoe": "nike-air-force-1-low-07-white",
+    "store": "Nice Kicks",
+    "url": "https://shopnicekicks.com/products/nike-cw2288-111-air-force-1-07-mens-lifestyle-shoe-white"
+  },
+  {
+    "shoe": "nike-air-force-1-low-07-white",
+    "store": "Packer Shoes",
+    "url": "https://packershoes.com/products/nike-air-force-1-07-triple-white-21"
+  },
+  {
+    "shoe": "nike-air-force-1-low-07-white",
+    "store": "Rock City Kicks",
+    "url": "https://rockcitykicks.com/products/air-force-1-07-white-white"
+  },
+  {
+    "shoe": "nike-air-force-1-low-07-white",
     "store": "Undefeated",
-    "url": "https://undefeated.com/products/timberland-premium-6-in-waterproof-boot-wheat"
+    "url": "https://undefeated.com/products/air-force-1-07-white-white"
+  },
+  {
+    "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
+    "store": "A Ma Maniére",
+    "url": "https://a-ma-maniere.com/products/6-premimum-boot-1"
   },
   {
     "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
     "store": "Shoe Palace",
     "url": "https://shoepalace.com/products/timberland-tb1100617131-6-inch-premium-mens-boot-wheat"
+  },
+  {
+    "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
+    "store": "Undefeated",
+    "url": "https://undefeated.com/products/timberland-premium-6-in-waterproof-boot-wheat"
   }
 ]
