@@ -4,8 +4,14 @@ import { formatPrice, type Shoe } from "@/lib/catalog";
 
 export function ShoeCard({ shoe }: { shoe: Shoe }) {
   return (
-    <Link href={`/shoes/${shoe.slug}`} className="group block">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-border">
+    // Every card has the same shape: image, brand, a name area always two lines
+    // tall, and the price pinned to the bottom, so text lines up across a row.
+    <Link
+      href={`/shoes/${shoe.slug}`}
+      title={shoe.name}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition-shadow hover:shadow-lg"
+    >
+      <div className="relative aspect-[4/3] bg-white">
         <Image
           src={shoe.image}
           alt={shoe.name}
@@ -14,16 +20,18 @@ export function ShoeCard({ shoe }: { shoe: Shoe }) {
           className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
         />
       </div>
-      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted">{shoe.brand}</p>
-      <h3 className="line-clamp-2 text-sm font-medium leading-snug">{shoe.name}</h3>
-      <p className="mt-1 text-lg font-bold">{formatPrice(shoe.priceCents)}</p>
+      <div className="flex flex-1 flex-col p-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{shoe.brand}</p>
+        <h3 className="mt-1 line-clamp-2 min-h-[2lh] text-sm font-medium leading-snug">{shoe.name}</h3>
+        <p className="mt-auto pt-2 text-lg font-bold">{formatPrice(shoe.priceCents)}</p>
+      </div>
     </Link>
   );
 }
 
 export function ShoeGrid({ shoes }: { shoes: Shoe[] }) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {shoes.map((s) => (
         <ShoeCard key={s.slug} shoe={s} />
       ))}
