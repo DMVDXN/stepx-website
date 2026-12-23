@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Form from "next/form";
 
-const brands = ["Jordan", "Nike", "New Balance", "Yeezy", "ASICS", "Timberland"];
+const brands = ["Jordan", "Nike", "New Balance", "Vans", "ASICS", "Yeezy", "Timberland", "Crocs"];
 
 export function Header() {
   return (

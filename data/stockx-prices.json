@@ -1,0 +1,33 @@
+{
+  "source": "StockX",
+  "size": "US M 13",
+  "recordedAt": "2026-12-22",
+  "note": "Lowest ask for size US M 13, copied by hand from the owner's StockX list. Not updated automatically.",
+  "prices": {
+    "vans-knu-skool-pink": { "priceCents": null, "url": "https://stockx.com/vans-knu-skool-pink" },
+    "asics-gel-1130-white-clay-canyon": { "priceCents": 6200, "url": "https://stockx.com/asics-gel-1130-white-clay-canyon" },
+    "air-jordan-5-retro-wolf-grey-2026": { "priceCents": 26700, "url": "https://stockx.com/air-jordan-5-retro-wolf-grey-2026" },
+    "air-jordan-6-retro-infrared-salesman": { "priceCents": 24400, "url": "https://stockx.com/air-jordan-6-retro-reverse-infrared" },
+    "air-jordan-11-retro-gamma-blue-2025": { "priceCents": 36500, "url": "https://stockx.com/air-jordan-11-retro-gamma-blue-2025" },
+    "new-balance-2002r-woodland-black": { "priceCents": 8900, "url": "https://stockx.com/new-balance-2002r-woodland-black" },
+    "new-balance-1000-pink-metallic-silver": { "priceCents": 12000, "url": "https://stockx.com/new-balance-1000-pink-metallic-silver" },
+    "new-balance-1000-deep-ocean": { "priceCents": 10800, "url": "https://stockx.com/new-balance-1000-deep-ocean" },
+    "new-balance-2002r-protection-pack-rain-cloud": { "priceCents": 15200, "url": "https://stockx.com/new-balance-m2002-protection-pack-rain-cloud" },
+    "new-balance-990v4-made-in-usa-black-silver": { "priceCents": 14800, "url": "https://stockx.com/new-balance-990v4-miusa-black-silver" },
+    "air-jordan-1-retro-high-og-black-toe-reimagined": { "priceCents": 11300, "url": null },
+    "air-jordan-3-retro-lucky-shorts": { "priceCents": 16200, "url": "https://stockx.com/air-jordan-3-retro-lucky-shorts" },
+    "air-jordan-1-retro-high-og-shattered-backboard-2025": { "priceCents": 17400, "url": "https://stockx.com/air-jordan-1-retro-high-og-shattered-backboard-2025" },
+    "air-jordan-8-retro-aqua-2025": { "priceCents": 28900, "url": "https://stockx.com/air-jordan-8-retro-aqua-2025" },
+    "nike-air-force-1-low-07-white": { "priceCents": 8100, "url": "https://stockx.com/nike-air-force-1-low-white-07" },
+    "air-jordan-4-retro-white-thunder": { "priceCents": 30900, "url": "https://stockx.com/air-jordan-4-retro-white-thunder" },
+    "new-balance-9060-cherry-blossom-mushroom": { "priceCents": 20500, "url": null },
+    "nike-air-max-90-essential-peace-love-swoosh": { "priceCents": 27300, "url": "https://stockx.com/nike-air-max-90-essential-peace-love-swoosh" },
+    "nike-air-max-plus-3-black-white": { "priceCents": 30300, "url": null },
+    "new-balance-550-white-red": { "priceCents": 10300, "url": "https://stockx.com/new-balance-550-white-red" },
+    "vans-knu-skool-black-white": { "priceCents": 5200, "url": "https://stockx.com/vans-knu-skool-black-white" },
+    "nike-dunk-low-athletic-department-university-blue": { "priceCents": 19000, "url": "https://stockx.com/nike-dunk-low-athletic-department-light-smoke-grey-university-blue" },
+    "new-balance-1906r-metallic-silver-metallic-gold": { "priceCents": 14600, "url": null },
+    "nike-air-max-95-icons-yellow-strike": { "priceCents": 21900, "url": null },
+    "crocs-classic-clog-lightning-mcqueen": { "priceCents": 13900, "url": "https://stockx.com/crocs-classic-clog-lightning-mcqueen" }
+  }
+}

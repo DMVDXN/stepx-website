@@ -1,10 +1,15 @@
 import { formatPrice, sources, type Shoe } from "@/lib/catalog";
-import { getStoreOffers } from "@/lib/store-prices";
+import { getStockxPrice, getStoreOffers } from "@/lib/store-prices";
 
 /** StepX's price next to live prices from other stores (price-tracking addition). */
 export function ComparePrices({ shoe }: { shoe: Shoe }) {
   const offers = getStoreOffers(shoe.slug);
-  const inStockPrices = [shoe.priceCents, ...offers.filter((o) => o.sizesInStock > 0).map((o) => o.priceCents)];
+  const stockx = getStockxPrice(shoe);
+  const inStockPrices = [
+    shoe.priceCents,
+    ...offers.filter((o) => o.sizesInStock > 0).map((o) => o.priceCents),
+    ...(stockx?.priceCents != null ? [stockx.priceCents] : []),
+  ];
   const best = Math.min(...inStockPrices);
   const resale = sources.filter((s) => s.kind === "resale");
 
@@ -15,6 +20,7 @@ export function ComparePrices({ shoe }: { shoe: Shoe }) {
         {offers.length
           ? "Live prices from other sneaker stores, checked every hour."
           : "What this pair goes for on other sites."}
+        {stockx && " StockX price is for one size, recorded by hand."}
       </p>
 
       <ul className="divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
@@ -36,12 +42,47 @@ export function ComparePrices({ shoe }: { shoe: Shoe }) {
           );
         })}
 
-        {resale.map((s) => (
-          <li key={s.slug} className="flex items-center justify-between px-5 py-3">
-            <span className="font-medium">{s.name}</span>
-            <span className="text-sm text-muted">Not tracked yet</span>
-          </li>
-        ))}
+        {resale.map((s) => {
+          if (s.slug === "stockx" && stockx) {
+            const recorded = new Date(`${stockx.recordedAt}T12:00:00Z`).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              timeZone: "UTC",
+            });
+            return stockx.priceCents != null ? (
+              <Row
+                key={s.slug}
+                name="StockX"
+                detail={`Lowest ask, size ${stockx.size} · ${recorded}`}
+                priceCents={stockx.priceCents}
+                best={stockx.priceCents === best}
+                href={stockx.url}
+              />
+            ) : (
+              <li key={s.slug} className="flex items-center justify-between gap-4 px-5 py-3">
+                <div>
+                  <p className="font-semibold">StockX</p>
+                  <p className="text-xs text-muted">{`No asks in size ${stockx.size} · ${recorded}`}</p>
+                </div>
+                <a
+                  href={stockx.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-border hover:bg-surface-2"
+                >
+                  View
+                </a>
+              </li>
+            );
+          }
+          return (
+            <li key={s.slug} className="flex items-center justify-between px-5 py-3">
+              <span className="font-medium">{s.name}</span>
+              <span className="text-sm text-muted">Not tracked yet</span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
