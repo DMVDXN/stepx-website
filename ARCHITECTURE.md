@@ -17,6 +17,7 @@ The original project is preserved on the `original-school-project` branch and th
 - **Alert** *(addition)*: notify users when a favorited shoe drops below a target price or restocks.
 - **Scale** to many users and many shoes without the cost of price checks growing per user.
 - **Always on:** no part of the system shuts off from inactivity.
+- **$0 budget:** free tiers, free APIs and free tools only, until the project has funding.
 
 ## Stack
 
@@ -27,11 +28,12 @@ The original project is preserved on the `original-school-project` branch and th
 | Database | **Neon** (serverless Postgres) | Never pauses the project (only sleeps compute and wakes on demand); plain Postgres, so no lock-in |
 | Database access | **Drizzle ORM** | Tables defined in TypeScript and versioned in git with migrations |
 | Auth | **Better Auth** | Free, open source, users stored in our own database, no per-user fees |
-| Price worker | Separate always-on Node service (Railway / Fly.io) | Long-running price checks don't fit Vercel's short request functions |
+| Price worker | **GitHub Actions** scheduled workflow | Free for public repos; runs price and deal checks on a schedule (later, if there's budget: an always-on server) |
 | Payments | **Stripe** (test mode first) | Real checkout flow without handling card numbers ourselves |
 | Images / uploads | Vercel Blob or Cloudflare R2 | When profile pictures and user uploads are added |
 | Push alerts | Firebase Cloud Messaging (later) | Free web and mobile push notifications |
-| Monitoring | UptimeRobot / Better Stack | Alerts if the site or worker goes down |
+| Email notifications | Resend (free tier) | Price-drop and deal emails |
+| Monitoring | UptimeRobot (free tier) | Alerts if the site goes down |
 
 ### Why not Supabase or Firebase?
 - **Supabase:** free projects pause after about a week of inactivity, which takes the site down until someone restores it by hand.
@@ -61,7 +63,7 @@ The original project is preserved on the `original-school-project` branch and th
                 └──────────────▲───────────────┘
                                │ writes prices, reads favorites
                 ┌──────────────┴───────────────┐
-                │  Price worker (always on)    │
+                │  Price worker (GH Actions)   │
                 │  scheduler / job queue       │──▶ eBay Browse API
                 │  one adapter per source      │──▶ StockX API / aggregator
                 │  each shoe fetched once,     │──▶ X (Twitter) API
@@ -142,10 +144,19 @@ Secrets (database URL, API keys) live in Vercel's Environment Variables and a lo
 
 ## Cost plan
 
-| Stage | Setup | Approx. cost |
+**The budget is $0.** Everything below is free; paid upgrades wait until the project has money behind it.
+
+| Piece | Free option | Limit to watch |
 |---|---|---|
-| Building | Vercel Hobby, Neon free, worker run locally | $0 |
-| Public launch | Vercel Pro, Neon paid (sleep off), small always-on worker, uptime monitoring | ~$45–60/mo + data API costs |
+| Hosting | Vercel Hobby | Non-commercial use only, so affiliate income waits for a paid plan |
+| Database | Neon free tier | ~0.5 GB, so store only price changes |
+| Scheduled jobs | GitHub Actions (public repo) | Runs every 5+ minutes at best; timing can drift |
+| Price data | StockX API (if approved), StockX 2019 Kaggle dataset, user-submitted prices | Approval for StockX |
+| Deals | RSS feeds, Instagram Business Discovery API, "Submit a deal" form | Meta app setup |
+| Deal parsing | Rule-based parser (regex + catalog matching) | Messy post formats |
+| Email | Resend free tier | Monthly send limit |
+
+**Not used while the budget is $0:** X API read access, paid data aggregators, AI APIs, Vercel Pro, always-on servers.
 
 ## Roadmap
 
