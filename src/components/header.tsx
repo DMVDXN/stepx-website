@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Form from "next/form";
-import { ThemeToggle } from "./theme-toggle";
 
 const brands = ["Jordan", "Nike", "New Balance", "Yeezy", "ASICS", "Timberland"];
 
@@ -30,14 +29,32 @@ export function Header() {
           </label>
         </Form>
 
-        <nav className="flex items-center gap-2 text-sm font-semibold">
-          <span
-            title="Watchlist arrives with accounts"
-            className="hidden cursor-not-allowed rounded-full px-3 py-2 text-muted sm:inline"
-          >
-            Watchlist
-          </span>
-          <ThemeToggle />
+        <nav className="flex items-center gap-1 text-sm font-bold sm:gap-3">
+          <Link href="/watchlist" className="flex items-center gap-1.5 rounded-full p-2 hover:text-brand" aria-label="Watchlist">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z" />
+            </svg>
+            <span className="hidden sm:inline">Watchlist</span>
+          </Link>
+
+          <Link href="/alerts" className="rounded-full p-2 hover:text-brand" aria-label="Alerts">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" />
+            </svg>
+          </Link>
+
+          {/* Profile icon with the hover greeting from the original site */}
+          <div className="group relative">
+            <Link href="/profile" className="block rounded-full p-2 hover:text-brand" aria-label="Profile">
+              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+            </Link>
+            <div className="pointer-events-none absolute right-0 top-full mt-1 whitespace-nowrap rounded-lg bg-foreground px-3 py-1.5 text-xs font-semibold text-background opacity-0 transition-opacity group-hover:opacity-100">
+              Welcome! Sign in coming soon
+            </div>
+          </div>
         </nav>
       </div>
 

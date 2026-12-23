@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { Header } from "@/components/header";
+import { ThemeButtons } from "@/components/theme-toggle";
 import "./globals.css";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-border py-8 text-center text-sm text-muted">
           StepX · Sneaker price tracker · Prices shown are for reference until live sources are connected.
         </footer>
+        <ThemeButtons />
       </body>
     </html>
   );

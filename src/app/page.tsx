@@ -7,8 +7,11 @@ export default function Home() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <BannerCarousel />
 
-      <section className="mb-12 rounded-3xl bg-surface-2 px-6 py-12 text-center sm:py-16">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+      <h2 className="mb-5 text-xl font-bold">Recommended For You</h2>
+      <ShoeGrid shoes={shoes} />
+
+      <section className="mt-16 rounded-3xl bg-surface-2 px-6 py-12 text-center">
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
           Every price. <span className="text-brand">One place.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-muted">
@@ -24,9 +27,6 @@ export default function Home() {
         </ul>
         <p className="mt-3 text-xs text-muted">Sources are being connected. Live prices coming soon.</p>
       </section>
-
-      <h2 className="mb-5 text-xl font-bold">Recommended For You</h2>
-      <ShoeGrid shoes={shoes} />
     </div>
   );
 }

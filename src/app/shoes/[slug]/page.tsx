@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,13 +14,39 @@ export async function generateMetadata({ params }: PageProps<"/shoes/[slug]">): 
   return shoe ? { title: shoe.name, description: shoe.description } : {};
 }
 
-export default async function ShoePage({ params }: PageProps<"/shoes/[slug]">) {
+// The page shell is shared by every shoe link so navigation is instant;
+// the shoe-specific part reads the URL inside Suspense and streams in.
+export default function ShoePage({ params }: PageProps<"/shoes/[slug]">) {
+  return (
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2">
+      <Suspense fallback={<ShoeSkeleton />}>
+        <ShoeDetails params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+function ShoeSkeleton() {
+  return (
+    <>
+      <div className="aspect-square animate-pulse rounded-3xl bg-surface-2" />
+      <div className="space-y-4">
+        <div className="h-4 w-24 animate-pulse rounded bg-surface-2" />
+        <div className="h-9 w-3/4 animate-pulse rounded bg-surface-2" />
+        <div className="h-20 animate-pulse rounded bg-surface-2" />
+        <div className="h-24 animate-pulse rounded-2xl bg-surface-2" />
+      </div>
+    </>
+  );
+}
+
+async function ShoeDetails({ params }: { params: PageProps<"/shoes/[slug]">["params"] }) {
   const { slug } = await params;
   const shoe = getShoe(slug);
   if (!shoe) notFound();
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2">
+    <>
       <div className="relative aspect-square overflow-hidden rounded-3xl bg-white ring-1 ring-border">
         <Image src={shoe.image} alt={shoe.name} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain p-8" />
       </div>
@@ -53,6 +80,6 @@ export default async function ShoePage({ params }: PageProps<"/shoes/[slug]">) {
           Add to watchlist (coming soon)
         </button>
       </div>
-    </div>
+    </>
   );
 }
