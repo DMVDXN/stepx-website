@@ -117,7 +117,7 @@ Prices are stored in **cents as integers** to avoid floating-point rounding erro
 
 | Source | Access | Status |
 |---|---|---|
-| **Sneaker boutiques on Shopify** (Nice Kicks, Undefeated, Shoe Palace, Lapstone & Hammer, …) | Public product data (`/products/<handle>.js`), checked hourly by GitHub Actions, respecting robots.txt | **Live** for 5 listings (`data/store-listings.json`) |
+| **Sneaker boutiques on Shopify** (Nice Kicks, Undefeated, Shoe Palace, Lapstone & Hammer, …) | Public product data (`/products/<handle>.js`), checked hourly by GitHub Actions, respecting robots.txt | **Live** for 28 listings across 10 stores (`data/store-listings.json`) |
 | eBay | Official Browse API (free developer account) | Planned first |
 | StockX | Official API (approval needed) or a licensed aggregator | Planned |
 | GOAT / Flight Club | Licensed aggregator (e.g. KicksDB) | Planned |
