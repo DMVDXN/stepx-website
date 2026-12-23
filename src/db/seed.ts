@@ -19,6 +19,7 @@ async function main() {
         slug: s.slug,
         name: s.name,
         brand: s.brand,
+        sku: s.sku,
         priceCents: s.priceCents,
         imageUrl: s.image,
         description: s.description,

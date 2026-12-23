@@ -1,0 +1,99 @@
+{
+  "listings": {
+    "air-jordan-1-retro-high-og-black-toe-reimagined@shopnicekicks.com": {
+      "shoe": "air-jordan-1-retro-high-og-black-toe-reimagined",
+      "store": "Nice Kicks",
+      "url": "https://shopnicekicks.com/products/jordan-dz5485-106-air-jordan-1-retro-high-og-black-toe-mens-lifestyle-shoe-white-black-varsity-red-sail",
+      "current": {
+        "priceCents": 11998,
+        "compareAtCents": 18000,
+        "sizesInStock": 6,
+        "totalSizes": 21
+      },
+      "history": [
+        {
+          "at": "2026-12-23T03:46:07.909Z",
+          "priceCents": 11998,
+          "compareAtCents": 18000,
+          "inStock": true
+        }
+      ]
+    },
+    "air-jordan-1-retro-high-og-black-toe-reimagined@lapstoneandhammer.com": {
+      "shoe": "air-jordan-1-retro-high-og-black-toe-reimagined",
+      "store": "Lapstone & Hammer",
+      "url": "https://lapstoneandhammer.com/products/dz5485_106",
+      "current": {
+        "priceCents": 18000,
+        "compareAtCents": null,
+        "sizesInStock": 1,
+        "totalSizes": 17
+      },
+      "history": [
+        {
+          "at": "2026-12-23T03:46:07.909Z",
+          "priceCents": 18000,
+          "compareAtCents": null,
+          "inStock": true
+        }
+      ]
+    },
+    "air-jordan-5-retro-og-black-metallic-reimagined@shopnicekicks.com": {
+      "shoe": "air-jordan-5-retro-og-black-metallic-reimagined",
+      "store": "Nice Kicks",
+      "url": "https://shopnicekicks.com/products/jordan-hf3975-001-air-jordan-5-retro-reimagined-mens-lifestyle-shoe-black-white-metallic-silver-fire-red",
+      "current": {
+        "priceCents": 21000,
+        "compareAtCents": null,
+        "sizesInStock": 0,
+        "totalSizes": 11
+      },
+      "history": [
+        {
+          "at": "2026-12-23T03:46:07.909Z",
+          "priceCents": 21000,
+          "compareAtCents": null,
+          "inStock": false
+        }
+      ]
+    },
+    "timberland-6-inch-premium-waterproof-boot-wheat@undefeated.com": {
+      "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
+      "store": "Undefeated",
+      "url": "https://undefeated.com/products/timberland-premium-6-in-waterproof-boot-wheat",
+      "current": {
+        "priceCents": 21000,
+        "compareAtCents": null,
+        "sizesInStock": 6,
+        "totalSizes": 12
+      },
+      "history": [
+        {
+          "at": "2026-12-23T03:46:07.909Z",
+          "priceCents": 21000,
+          "compareAtCents": null,
+          "inStock": true
+        }
+      ]
+    },
+    "timberland-6-inch-premium-waterproof-boot-wheat@shoepalace.com": {
+      "shoe": "timberland-6-inch-premium-waterproof-boot-wheat",
+      "store": "Shoe Palace",
+      "url": "https://shoepalace.com/products/timberland-tb1100617131-6-inch-premium-mens-boot-wheat",
+      "current": {
+        "priceCents": 22000,
+        "compareAtCents": null,
+        "sizesInStock": 10,
+        "totalSizes": 11
+      },
+      "history": [
+        {
+          "at": "2026-12-23T03:46:07.909Z",
+          "priceCents": 22000,
+          "compareAtCents": null,
+          "inStock": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Checks store prices every hour and commits changes to data/prices.json.
+# Scheduled workflows only run from the default branch (main), so this file must
+# also exist on main. It checks out TARGET_BRANCH, where the site code lives.
+name: Check store prices
+
+on:
+  schedule:
+    - cron: "17 * * * *" # every hour at :17
+  workflow_dispatch: # "Run workflow" button on GitHub
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-prices
+  cancel-in-progress: false
+
+env:
+  # Change to main once the overhaul is merged.
+  TARGET_BRANCH: overhaul
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check prices
+        run: node scripts/check-prices.mts
+
+      - name: Commit price changes
+        run: |
+          if git diff --quiet -- data/prices.json; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          git commit -m "Update store prices"
+          git pull --rebase origin "$TARGET_BRANCH"
+          git push origin "HEAD:$TARGET_BRANCH"

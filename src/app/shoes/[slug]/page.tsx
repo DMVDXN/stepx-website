@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ComparePrices } from "@/components/compare-prices";
 import { SizePicker } from "@/components/size-picker";
-import { formatPrice, getShoe, shoes, sizes, sources } from "@/lib/catalog";
+import { formatPrice, getShoe, shoes, sizes } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return shoes.map((s) => ({ slug: s.slug }));
@@ -75,21 +76,7 @@ async function ShoeDetails({ params }: { params: PageProps<"/shoes/[slug]">["par
 
         <p className="mt-6 text-muted">{shoe.description}</p>
 
-        {/* Price-tracking addition: what this shoe costs on other sites */}
-        <h2 className="mb-1 mt-8 text-lg font-bold">Compare prices</h2>
-        <p className="mb-3 text-sm text-muted">What this pair goes for on other sites.</p>
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
-          <li className="flex items-center justify-between px-5 py-3">
-            <span className="font-semibold">StepX</span>
-            <span className="font-semibold">{formatPrice(shoe.priceCents)}</span>
-          </li>
-          {sources.map((src) => (
-            <li key={src.slug} className="flex items-center justify-between px-5 py-3">
-              <span className="font-medium">{src.name}</span>
-              <span className="text-sm text-muted">Not tracked yet</span>
-            </li>
-          ))}
-        </ul>
+        <ComparePrices shoe={shoe} />
       </div>
     </>
   );

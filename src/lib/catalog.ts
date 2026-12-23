@@ -7,6 +7,8 @@ export type Shoe = {
   brand: string;
   /** StepX's own selling price, in cents. */
   priceCents: number;
+  /** Manufacturer style code, the most reliable way to match a shoe across stores. */
+  sku?: string;
   image: string;
   description: string;
 };
@@ -14,6 +16,7 @@ export type Shoe = {
 export const shoes: Shoe[] = [
   {
     slug: "air-jordan-1-retro-high-og-black-toe-reimagined",
+    sku: "DZ5485-106",
     name: "Air Jordan 1 Retro High OG 'Black Toe Reimagined'",
     brand: "Jordan",
     priceCents: 18000,
@@ -50,6 +53,7 @@ export const shoes: Shoe[] = [
   },
   {
     slug: "timberland-6-inch-premium-waterproof-boot-wheat",
+    sku: "TB110061713",
     name: "6 Inch Premium Waterproof Boot Wide 'Wheat'",
     brand: "Timberland",
     priceCents: 19800,
@@ -59,6 +63,7 @@ export const shoes: Shoe[] = [
   },
   {
     slug: "air-jordan-5-retro-og-black-metallic-reimagined",
+    sku: "HF3975-001",
     name: "Air Jordan 5 Retro OG 'Black Metallic Reimagined'",
     brand: "Jordan",
     priceCents: 21000,
