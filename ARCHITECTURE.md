@@ -173,3 +173,13 @@ Secrets (database URL, API keys) live in Vercel's Environment Variables and a lo
 7. **First price source:** eBay adapter and worker, "Compare prices" section, price history charts.
 8. **Price-drop notifications** for favorites with a target price: on-site first, then email and push.
 9. **More sources:** StockX / aggregator, X restock accounts, retailers.
+
+## Saved for later: automatic deals feed
+
+Centralize sneaker sales that are posted across deal pages, so StepX shows them automatically on a **Deals** page and in a **Where to buy** list on each shoe page.
+
+- **Pipeline:** GitHub Actions runs every ~15 minutes → fetch new posts → parse shoe, store, price, old price, code and link → match to the catalog → save new deals, expire old ones → notify users who favorited that shoe.
+- **Free automatic sources:** RSS feeds (Sneaker News, Nice Kicks, Slickdeals searches), Reddit deal subreddits (RSS), Instagram Business Discovery API, followed Discord announcement channels, Telegram channels, Bluesky.
+- **X (Twitter):** no free automatic route (reading requires the paid API). Follow the same deal pages on Instagram, Telegram or Discord instead.
+- **Parser:** rule-based (regex + catalog matching), tested against real example posts. A good piece to write by hand.
+- **New table:** `deals` (shoe_id, store, price_cents, was_price_cents, code, url, source, posted_at, expires_at).
