@@ -7,7 +7,7 @@
       "current": {
         "priceCents": 11998,
         "compareAtCents": 18000,
-        "sizesInStock": 5,
+        "sizesInStock": 4,
         "totalSizes": 21
       },
       "history": [
@@ -425,7 +425,7 @@
       "current": {
         "priceCents": 18500,
         "compareAtCents": null,
-        "sizesInStock": 9,
+        "sizesInStock": 8,
         "totalSizes": 12
       },
       "history": [
