@@ -492,7 +492,8 @@
           "compareAtCents": null,
           "inStock": true
         }
-      ]
+      ],
+      "problem": "HTTP 404"
     },
     "nike-air-force-1-low-07-white@undefeated.com": {
       "shoe": "nike-air-force-1-low-07-white",
