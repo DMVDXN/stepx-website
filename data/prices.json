@@ -482,7 +482,7 @@
       "current": {
         "priceCents": 11500,
         "compareAtCents": null,
-        "sizesInStock": 14,
+        "sizesInStock": 1,
         "totalSizes": 17
       },
       "history": [
@@ -492,8 +492,7 @@
           "compareAtCents": null,
           "inStock": true
         }
-      ],
-      "problem": "HTTP 404"
+      ]
     },
     "nike-air-force-1-low-07-white@undefeated.com": {
       "shoe": "nike-air-force-1-low-07-white",
