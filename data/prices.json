@@ -366,8 +366,8 @@
       "store": "Courtside Sneakers",
       "url": "https://courtsidesneakers.com/products/new-balance-1000-deep-ocean",
       "current": {
-        "priceCents": 9750,
-        "compareAtCents": 19500,
+        "priceCents": 19500,
+        "compareAtCents": null,
         "sizesInStock": 1,
         "totalSizes": 10
       },
@@ -376,6 +376,12 @@
           "at": "2026-12-23T04:02:08.461Z",
           "priceCents": 9750,
           "compareAtCents": 19500,
+          "inStock": true
+        },
+        {
+          "at": "2026-12-31T15:19:08.577Z",
+          "priceCents": 19500,
+          "compareAtCents": null,
           "inStock": true
         }
       ]
@@ -425,7 +431,7 @@
       "current": {
         "priceCents": 18500,
         "compareAtCents": null,
-        "sizesInStock": 9,
+        "sizesInStock": 8,
         "totalSizes": 12
       },
       "history": [
